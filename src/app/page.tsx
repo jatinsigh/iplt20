@@ -1,5 +1,8 @@
 "use client";
 import { LiveMatchBanner, PointsTable, ScheduleList } from './components/client';
+import Notifications from './components/NotificationBell';
+import PerformanceMetrics from './components/PerformanceMetrics';
+import TeamStats from './components/TeamStats';
 import { ScheduleData } from './types';
 import { useState, useEffect } from 'react';
 
@@ -43,11 +46,11 @@ export default function Home() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <h1 className="text-3xl font-bold text-center mb-8">IPL T20 Live Dashboard</h1>
+  <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <h1 className="text-3xl font-bold text-center mb-8 text-high-contrast">IPL T20 Live Dashboard</h1>
       
       {error && (
-        <div className="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-6 rounded">
+        <div className="bg-yellow-900/30 border-l-4 border-yellow-500 text-yellow-300 p-4 mb-6 rounded">
           <p>{error}</p>
         </div>
       )}
@@ -57,7 +60,17 @@ export default function Home() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
         <PointsTable data={data?.pointsTable || []} />
         <ScheduleList schedule={data?.schedule || []} />
+        {data?.pointsTable && data.pointsTable.length > 0 && (
+          <><TeamStats pointsTable={data.pointsTable} />
+          <PerformanceMetrics />
+          </>
+        )}
       </div>
+      
+      <footer className="mt-12 text-center text-medium-contrast text-sm">
+        <p>© {new Date().getFullYear()} IPL T20 Live Dashboard • Data from iplt20.com</p>
+      </footer>
+      <Notifications />
     </div>
   );
 }
